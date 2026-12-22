@@ -1,5 +1,6 @@
 import axios from "axios";
 import type { Book, BookStatus, NewBook } from "../types/book";
+import { addSavedId, getSavedIds, removeSavedId } from "./bookStorage";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -24,7 +25,15 @@ function isBook(item: ApiBook): boolean {
 
 export async function getBooks(): Promise<Book[]> {
   try {
-    const response = await axios.get<ApiBook[]>(API_URL);
+    const ids = getSavedIds();
+    if (ids.length === 0) return [];
+
+    const params = new URLSearchParams();
+    ids.forEach((id) => params.append("id", id));
+
+    const response = await axios.get<ApiBook[]>(
+      `${API_URL}?${params.toString()}`
+    );
     return response.data.filter(isBook).map(toBook);
   } catch (error) {
     console.error("Erro ao buscar livros:", error);
@@ -38,6 +47,7 @@ export async function addBook(newBook: NewBook): Promise<Book> {
       name: newBook.title,
       data: { author: newBook.author, status: newBook.status },
     });
+    addSavedId(response.data.id);
     return toBook(response.data);
   } catch (error) {
     console.error("Erro ao cadastrar livro:", error);
@@ -48,6 +58,7 @@ export async function addBook(newBook: NewBook): Promise<Book> {
 export async function deleteBook(id: string): Promise<void> {
   try {
     await axios.delete(`${API_URL}/${id}`);
+    removeSavedId(id);
   } catch (error) {
     console.error("Erro ao remover livro:", error);
     throw new Error("Não foi possível remover o livro.");
