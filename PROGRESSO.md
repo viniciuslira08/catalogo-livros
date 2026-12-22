@@ -1,0 +1,7 @@
+
+## Dia 22 de Dezembro:
+- Criada a pasta do projeto `catalogo-livros` e aberta no VSCode.
+- Criado o projeto com Vite, React e TypeScript (template `react-ts`), usando ESLint como linter.
+- Instalada a dependência `axios` para as requisições à API.
+- Criadas as pastas `src/types`, `src/services` e `src/components`.
+- Inicializado o repositório Git, definida a branch principal como `main` e conectado ao repositório remoto no GitHub.
