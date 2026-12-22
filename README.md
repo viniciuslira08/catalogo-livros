@@ -1,75 +1,63 @@
-# React + TypeScript + Vite
+# Catálogo de Livros
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação web para cadastrar, listar e remover livros, feita com React e TypeScript. Cada livro tem título, autor e status de leitura (Lido ou Não lido).
 
-Currently, two official plugins are available:
+## Tecnologias
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React com TypeScript (criado com Vite)
+- Axios para as requisições HTTP
+- API pública `restful-api.dev` para armazenar os livros
 
-## React Compiler
+## Funcionalidades
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Listar os livros cadastrados (GET)
+- Cadastrar um novo livro (POST)
+- Remover um livro (DELETE)
+- Mensagens de carregamento e de erro, com tratamento por `try/catch`
 
-## Expanding the ESLint configuration
+## Estrutura do projeto
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- `src/types/book.ts`: tipos e interfaces (`Book`, `NewBook`, `BookStatus` e props dos componentes)
+- `src/services/bookApi.ts`: funções `getBooks`, `addBook` e `deleteBook`
+- `src/services/bookStorage.ts`: guarda no navegador os ids dos livros cadastrados
+- `src/components/BookForm.tsx`: formulário de cadastro
+- `src/components/BookList.tsx`: lista de livros
+- `src/components/BookItem.tsx`: item da lista, com o botão de remover
+- `src/App.tsx`: junta tudo, controla o estado (`books`, `loading` e `error`) e chama a API
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Como executar
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Clone o repositório e entre na pasta:
 
 ```
+git clone https://github.com/viniciuslira08/catalogo-livros.git
+cd catalogo-livros
+```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2. Instale as dependências:
 
 ```
+npm install
+```
+
+3. Crie o arquivo `.env` a partir do modelo:
+
+```
+cp .env.example .env
+```
+
+O arquivo `.env.example` já contém o endereço da API (`VITE_API_URL=https://api.restful-api.dev/objects`).
+
+4. Inicie o projeto:
+
+```
+npm run dev
+```
+
+Abra no navegador o endereço que aparecer no terminal.
+
+## Como os dados são guardados
+
+Cada livro é salvo na `restful-api.dev`, com o título no campo `name` e o autor e o status dentro de `data`. Como o `GET /objects` dessa API só devolve objetos de exemplo, o aplicativo guarda no `localStorage` do navegador os ids dos livros cadastrados e busca os livros por esses ids.
+
+Por causa disso, os livros aparecem apenas no navegador em que foram cadastrados. Eles não aparecem em outro computador e deixam de aparecer se os dados do navegador forem limpos.
