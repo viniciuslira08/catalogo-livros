@@ -9,3 +9,10 @@
 - Verificado que o `crudcrud.com` está fora do ar (redireciona para outro site), então a API foi trocada para a `restful-api.dev`, que aceita GET, POST, PUT e DELETE.
 - Configurado o endereço da API na variável `VITE_API_URL` do arquivo `.env`, que fica fora do Git, e criado o `.env.example` como modelo.
 - Definido que cada livro será salvo com o título em `name` e o autor e o status dentro de `data`.
+- Criado o serviço `src/services/bookApi.ts` com `getBooks`, `addBook` e `deleteBook`, usando `axios`, `try/catch` e mensagens de erro amigáveis. O serviço traduz `id` para `_id` e `name` para `title`.
+- Criados os componentes `BookItem`, `BookList` e `BookForm`, com props tipadas, e integrados no `App.tsx` com `useState` e `useEffect` (estados `books`, `loading` e `error`).
+- Descoberto que o `GET /objects` da `restful-api.dev` só devolve objetos de exemplo, e não os livros cadastrados, então a lista sumia ao recarregar a página.
+- Solução adotada: guardar os ids dos livros no `localStorage` (`src/services/bookStorage.ts`) e buscar os livros na API por esses ids, em uma única chamada. Assim o projeto não precisa de servidor local.
+- Limitação conhecida: os ids ficam no navegador, então os livros não aparecem em outro computador nem depois de limpar os dados do navegador.
+- Testado o ciclo completo: cadastrar, recarregar com F5 e a lista continuar, remover e o livro não voltar.
+- Pendente: atualizar o `README.md`, que ainda é o padrão do Vite, e aguardar a resposta do professor sobre a API (ticket `#BR-166016`).-
