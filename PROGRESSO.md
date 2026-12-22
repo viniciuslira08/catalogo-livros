@@ -5,3 +5,4 @@
 - Instalada a dependência `axios` para as requisições à API.
 - Criadas as pastas `src/types`, `src/services` e `src/components`.
 - Inicializado o repositório Git, definida a branch principal como `main` e conectado ao repositório remoto no GitHub.
+- Criado o arquivo `src/types/book.ts` com os tipos `BookStatus`, `NewBook` e `Book` e as interfaces das props dos componentes.
