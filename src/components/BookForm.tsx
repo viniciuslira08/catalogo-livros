@@ -22,7 +22,7 @@ function BookForm({ onAddBook }: BookFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="book-form" onSubmit={handleSubmit}>
       <input
         type="text"
         placeholder="Título"

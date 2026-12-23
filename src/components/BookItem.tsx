@@ -3,7 +3,13 @@ import type { BookItemProps } from "../types/book";
 function BookItem({ book, onDeleteBook }: BookItemProps) {
   return (
     <li>
-      <strong>{book.title}</strong> — {book.author} ({book.status})
+      <div className="book-info">
+        <div className="book-title">
+          <strong>{book.title}</strong>
+        </div>
+        <div className="book-author">{book.author}</div>
+        <div className="book-status">{book.status}</div>
+      </div>
       <button type="button" onClick={() => onDeleteBook(book._id)}>
         Remover
       </button>
