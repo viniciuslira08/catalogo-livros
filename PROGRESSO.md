@@ -15,4 +15,11 @@
 - Solução adotada: guardar os ids dos livros no `localStorage` (`src/services/bookStorage.ts`) e buscar os livros na API por esses ids, em uma única chamada. Assim o projeto não precisa de servidor local.
 - Limitação conhecida: os ids ficam no navegador, então os livros não aparecem em outro computador nem depois de limpar os dados do navegador.
 - Testado o ciclo completo: cadastrar, recarregar com F5 e a lista continuar, remover e o livro não voltar.
-- Pendente: atualizar o `README.md`, que ainda é o padrão do Vite, e aguardar a resposta do professor sobre a API (ticket `#BR-166016`).-
+- Pendente: atualizar o `README.md`, que ainda é o padrão do Vite, e aguardar a resposta do professor sobre a API (ticket `#BR-166016`).
+
+## Teste final do CRUD 23 de Dezembro:
+
+- Cadastro, listagem e remoção testados no navegador com a restful-api.dev.
+- Livro cadastrado continuou na lista após F5 e, depois de removido, não voltou após novo F5.
+- README substituído pela documentação do projeto.
+- Aguardando resposta do professor (ticket #BR-166016) sobre a API a usar.
